@@ -23,13 +23,13 @@ buttons use paths like `resources/how-to-make-disciples.pdf`.
 
 ## Prayer requests → your email
 
-The prayer form sends submissions to **GreatCommissionMinistries@gmail.com**
+The prayer form sends submissions to **micciarellijayden123@gmail.com**
 using [FormSubmit](https://formsubmit.co) (free, no account required).
 
 ### One-time setup (important)
 
 1. Open your live website (or run it locally and submit a test prayer request).
-2. Check **GreatCommissionMinistries@gmail.com** for an email from FormSubmit
+2. Check **micciarellijayden123@gmail.com** for an email from FormSubmit
    titled something like *"Activate Form"*.
 3. **Click the activation link** in that email.
 4. After that, every prayer request will arrive in your inbox with subject:
