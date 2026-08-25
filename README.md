@@ -1,54 +1,71 @@
 # Great Commission Ministries — Website
 
 A single-page site built around Matthew 28:19–20, with three downloadable
-discipleship guides.
+discipleship guides and a prayer request form.
 
 ## Folder structure
 
 ```
-GreatCommissionMinistries2819/
+GreatCommissionMinisties2819/
 ├── index.html
 ├── README.md
-├── how-to-make-disciples.pdf
-├── how-to-obey-gods-word.pdf
-└── how-to-teach-gods-word.pdf
-└── README.md
+├── logo-emblem.png          (your logo — add if missing)
+├── favicon-32.png           (optional)
+├── favicon-180.png          (optional)
+└── resources/
+    ├── how-to-make-disciples.pdf
+    ├── how-to-obey-gods-word.pdf
+    └── how-to-teach-gods-word.pdf
 ```
 
 Keep `index.html` and the `resources/` folder together — the download
-buttons on the page use relative links like `resources/how-to-make-disciples.pdf`,
-so they'll break if the folder is moved or renamed.
+buttons use paths like `resources/how-to-make-disciples.pdf`.
 
-## Opening it in VS Code
+## Prayer requests → your email
 
-1. Unzip this folder wherever you keep projects.
-2. In VS Code: **File → Open Folder…** and select `gcm-site`.
-3. To preview it, either:
-   - double-click `index.html` in the VS Code file explorer, then open it in
-     a browser, or
-   - install the **Live Server** extension (by Ritwick Dey) and click
-     "Go Live" at the bottom right — this gives you auto-reload while you edit.
+The prayer form sends submissions to **GreatCommissionMinistries@gmail.com**
+using [FormSubmit](https://formsubmit.co) (free, no account required).
 
-## Editing
+### One-time setup (important)
 
-Everything — layout, colors, copy — lives in `index.html`. Useful places to look:
+1. Open your live website (or run it locally and submit a test prayer request).
+2. Check **GreatCommissionMinistries@gmail.com** for an email from FormSubmit
+   titled something like *"Activate Form"*.
+3. **Click the activation link** in that email.
+4. After that, every prayer request will arrive in your inbox with subject:
+   **"New Prayer Request — Great Commission Ministries"**
 
-- `:root { ... }` near the top of the `<style>` block — all the colors as CSS variables.
-- Section by section, the page goes: nav → hero → verse → the four-step
-  commission → resources (PDF downloads) → email signup → footer.
-- Placeholder to update: the contact email `GreatCommissionMinistries@gmail.com`, the
-  phone number `(000) 000-0000`, and the `<form>` elements in the "connect"
-  and "reach" sections — right now the email signup and prayer request form
-  just update a button label on submit (nothing is actually sent or saved).
-  To make these live, wire them to a real service:
-  - Email signup → Mailchimp, ConvertKit, or a simple backend endpoint.
-  - Prayer request form → a form backend like Formspree/Netlify Forms, or a
-    small serverless function that emails/stores submissions. Since these
-    requests may be sensitive, make sure wherever they land is private and
-    only accessible to your prayer team.
+Each email includes the person's name (if given), email (if given), their
+message, and whether they asked for confidentiality.
+
+### If emails stop arriving
+
+- Check your Gmail **Spam** folder.
+- Make sure you clicked the FormSubmit activation link.
+- Submit another test request after activating.
+
+## Preview locally
+
+1. Open this folder in VS Code or Cursor.
+2. Double-click `index.html`, or use the **Live Server** extension and click
+   "Go Live" for auto-reload while you edit.
 
 ## Deploying
 
-This is a static site — no build step. Drop the whole `gcm-site` folder onto
-any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages) or a plain
-web server, and it works as-is.
+This is a static site — no build step. Upload the whole folder to any static
+host:
+
+- [Netlify](https://netlify.com) — drag and drop the folder
+- [GitHub Pages](https://pages.github.com)
+- [Cloudflare Pages](https://pages.cloudflare.com)
+
+After deploying, do the FormSubmit activation step above using your live URL.
+
+## Editing
+
+Everything — layout, colors, copy — lives in `index.html`:
+
+- `:root { ... }` — all colors as CSS variables
+- Sections: nav → hero → verse → commission → resources → prayer & contact → footer
+- Contact email: `GreatCommissionMinistries@gmail.com`
+- Phone: `066 500 3603`

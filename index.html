@@ -477,6 +477,27 @@
     margin-top:4px;
   }
   .prayer-form button:hover{background:var(--forest-soft);}
+  .prayer-form button:disabled{
+    opacity:0.7;
+    cursor:not-allowed;
+  }
+  .form-status{
+    font-size:0.88rem;
+    padding:12px 14px;
+    border-radius:2px;
+    display:none;
+  }
+  .form-status.visible{display:block;}
+  .form-status.success{
+    background:rgba(51,81,63,0.12);
+    color:var(--forest);
+    border:1px solid rgba(51,81,63,0.25);
+  }
+  .form-status.error{
+    background:rgba(180,60,50,0.08);
+    color:#8b2e26;
+    border:1px solid rgba(180,60,50,0.25);
+  }
 
   .contact-list{
     margin-top:22px;
@@ -673,7 +694,7 @@
         <div class="res-tag">GUIDE 01 &middot; MATTHEW 28:19</div>
         <h3>How to Make Disciples</h3>
         <p>A practical starting point for turning &ldquo;go&rdquo; into a real relationship &mdash; how to find someone to invest in, what to actually do when you meet, and how to help it multiply.</p>
-        <a class="res-download" href="how-to-make-disciples.pdf" download>
+        <a class="res-download" href="resources/how-to-make-disciples.pdf" download>
           <span>Download PDF</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
         </a>
@@ -683,7 +704,7 @@
         <div class="res-tag">GUIDE 02 &middot; MATTHEW 28:20</div>
         <h3>How to Obey God&rsquo;s Word</h3>
         <p>Scripture was never meant to only be studied. A short, honest guide to closing the gap between what you read and what you actually do.</p>
-        <a class="res-download" href="how-to-obey-gods-word.pdf" download>
+        <a class="res-download" href="resources/how-to-obey-gods-word.pdf" download>
           <span>Download PDF</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
         </a>
@@ -693,7 +714,7 @@
         <div class="res-tag">GUIDE 03 &middot; MATTHEW 28:20</div>
         <h3>How to Teach God&rsquo;s Word</h3>
         <p>Every disciple eventually teaches someone else. A simple structure for opening Scripture with others honestly and clearly, whatever your experience level.</p>
-        <a class="res-download" href="how-to-teach-gods-word.pdf" download>
+        <a class="res-download" href="resources/how-to-teach-gods-word.pdf" download>
           <span>Download PDF</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
         </a>
@@ -709,26 +730,38 @@
     <div class="reach-card reveal">
       <h3>Submit a Prayer Request</h3>
       <p>Whatever it is, you don't have to carry it alone. Send it here and our team will pray over it &mdash; privately, no judgment.</p>
-      <form class="prayer-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Received &mdash; we\'re praying.'; this.querySelector('button').disabled=true;">
+      <form
+        class="prayer-form"
+        id="prayerForm"
+        action="https://formsubmit.co/GreatCommissionMinistries@gmail.com"
+        method="POST"
+      >
+        <!-- FormSubmit settings -->
+        <input type="hidden" name="_subject" value="New Prayer Request — Great Commission Ministries">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
         <div class="field-row">
           <div>
             <label for="pr-name">Name (optional)</label>
-            <input id="pr-name" type="text" placeholder="Jane Doe">
+            <input id="pr-name" name="name" type="text" placeholder="Jane Doe" autocomplete="name">
           </div>
           <div>
             <label for="pr-email">Email (optional)</label>
-            <input id="pr-email" type="email" placeholder="you@email.com">
+            <input id="pr-email" name="email" type="email" placeholder="you@email.com" autocomplete="email">
           </div>
         </div>
         <div>
           <label for="pr-request">Your Request</label>
-          <textarea id="pr-request" placeholder="Share as much or as little as you'd like..." required></textarea>
+          <textarea id="pr-request" name="message" placeholder="Share as much or as little as you'd like..." required minlength="3"></textarea>
         </div>
         <label class="confidential">
-          <input type="checkbox" style="width:auto;margin-top:2px;">
+          <input type="checkbox" name="confidential" value="Yes — prayer team only" style="width:auto;margin-top:2px;">
           <span>Keep this request confidential &mdash; visible to the prayer team only.</span>
         </label>
-        <button type="submit">Submit Request</button>
+        <div class="form-status" id="prayerStatus" role="status" aria-live="polite"></div>
+        <button type="submit" id="prayerSubmit">Submit Request</button>
       </form>
     </div>
 
@@ -818,6 +851,48 @@
     });
   }, {threshold:0.15});
   revealEls.forEach(el => io.observe(el));
+
+  // prayer request form — sends to GreatCommissionMinistries@gmail.com via FormSubmit
+  const prayerForm = document.getElementById('prayerForm');
+  const prayerStatus = document.getElementById('prayerStatus');
+  const prayerSubmit = document.getElementById('prayerSubmit');
+
+  function showPrayerStatus(message, type) {
+    prayerStatus.textContent = message;
+    prayerStatus.className = 'form-status visible ' + type;
+  }
+
+  prayerForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    prayerSubmit.disabled = true;
+    prayerSubmit.textContent = 'Sending…';
+    prayerStatus.className = 'form-status';
+
+    try {
+      const response = await fetch(prayerForm.action, {
+        method: 'POST',
+        body: new FormData(prayerForm),
+        headers: { Accept: 'application/json' }
+      });
+
+      if (response.ok) {
+        prayerForm.reset();
+        showPrayerStatus('Received — we\'re praying for you. Thank you for trusting us with this.', 'success');
+        prayerSubmit.textContent = 'Submit Request';
+      } else {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.message || 'Submission failed');
+      }
+    } catch (err) {
+      showPrayerStatus(
+        'Something went wrong. Please email us directly at GreatCommissionMinistries@gmail.com or call 066 500 3603.',
+        'error'
+      );
+      prayerSubmit.textContent = 'Try Again';
+    } finally {
+      prayerSubmit.disabled = false;
+    }
+  });
 </script>
 
 </body>
